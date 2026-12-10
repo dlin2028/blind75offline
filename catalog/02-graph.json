@@ -1,0 +1,424 @@
+[
+  {
+    "id": 133,
+    "title": "Clone Graph",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Given a reference to node 1 of a connected, undirected graph, return the corresponding node of a deep copy. Each copied node must be a new object with the same val and connections as the original. A Node has val and neighbors fields.\n\nIn the examples, the i-th adjacency list contains the labels of node i's neighbors, starting at label 1. An empty outer list represents a missing starting node.",
+    "constraints": ["The graph has 0 to 100 nodes.", "Node labels are unique and consecutive from 1.", "The graph has no self-edges or repeated edges."],
+    "starter": "class Solution:\n    def cloneGraph(self, node: Optional[Node]) -> Optional[Node]:\n        pass\n",
+    "method": "cloneGraph",
+    "inputs": ["graph"],
+    "output": "graph",
+    "cases": [
+      [[[[2, 3], [1, 3], [1, 2]]], [[2, 3], [1, 3], [1, 2]]],
+      [[[[]]], [[]]],
+      [[[]], []],
+      [[[[2], [1, 3], [2, 4], [3]]], [[2], [1, 3], [2, 4], [3]]],
+      [[[[2, 4], [1, 3], [2, 4], [1, 3]]], [[2, 4], [1, 3], [2, 4], [1, 3]]]
+    ]
+  },
+  {
+    "id": 207,
+    "title": "Course Schedule",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "There are numCourses courses labeled 0 through numCourses - 1. A pair [course, prerequisite] requires you to take prerequisite before course. Return whether an ordering exists that lets you complete every course.",
+    "constraints": ["1 <= numCourses <= 2,000", "There are at most 5,000 prerequisite pairs.", "Each pair is unique and uses existing course labels."],
+    "starter": "class Solution:\n    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:\n        pass\n",
+    "method": "canFinish",
+    "cases": [
+      [[3, [[2, 1], [1, 0]]], true],
+      [[3, [[1, 0], [2, 1], [0, 2]]], false],
+      [[1, []], true],
+      [[5, [[3, 4], [4, 3], [1, 0]]], false],
+      [[5, [[1, 0], [2, 0], [3, 1], [3, 2]]], true],
+      [[2, [[1, 1]]], false]
+    ]
+  },
+  {
+    "id": 417,
+    "title": "Pacific Atlantic Water Flow",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Water moves between orthogonally adjacent cells when the destination is at most as high as the starting cell. The Pacific touches the top and left edges. The Atlantic touches the bottom and right edges. Return the [row, column] coordinates of cells that can drain into both oceans. The coordinates may appear in any order.",
+    "constraints": ["The grid is rectangular and each dimension is between 1 and 200.", "Each height is an integer from 0 to 100,000."],
+    "starter": "class Solution:\n    def pacificAtlantic(self, heights: List[List[int]]) -> List[List[int]]:\n        pass\n",
+    "method": "pacificAtlantic",
+    "compare": "unordered",
+    "cases": [
+      [[[[1, 2], [4, 3]]], [[0, 1], [1, 0], [1, 1]]],
+      [[[[2, 1, 5]]], [[0, 0], [0, 1], [0, 2]]],
+      [[[[7]]], [[0, 0]]],
+      [[[[0, 0], [0, 0], [0, 0]]], [[0, 0], [0, 1], [1, 0], [1, 1], [2, 0], [2, 1]]],
+      [[[[3, 3, 3], [3, 1, 3], [3, 3, 3]]], [[0, 0], [0, 1], [0, 2], [1, 0], [1, 2], [2, 0], [2, 1], [2, 2]]]
+    ]
+  },
+  {
+    "id": 200,
+    "title": "Number of Islands",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Each grid cell contains \"1\" for land or \"0\" for water. Count the groups of land connected by shared horizontal or vertical edges. The space beyond the grid is water.",
+    "constraints": ["The grid is rectangular and each dimension is between 1 and 300.", "Each cell contains the string \"0\" or \"1\"."],
+    "starter": "class Solution:\n    def numIslands(self, grid: List[List[str]]) -> int:\n        pass\n",
+    "method": "numIslands",
+    "cases": [
+      [[[["1", "1", "0", "0"], ["0", "1", "0", "1"], ["0", "0", "1", "1"]]], 2],
+      [[[["1", "0"], ["0", "1"]]], 2],
+      [[[["0", "0", "0"]]], 0],
+      [[[["1"]]], 1],
+      [[[["1", "1", "1"], ["1", "0", "1"], ["1", "1", "1"]]], 1],
+      [[[["1", "0", "1", "0", "1"], ["0", "0", "0", "0", "0"], ["1", "0", "1", "0", "1"]]], 6]
+    ]
+  },
+  {
+    "id": 128,
+    "title": "Longest Consecutive Sequence",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "Find the length of the longest run of consecutive integer values present in nums. The input order does not matter, and each value counts once. Return 0 for an empty array. Aim for O(n) time.",
+    "constraints": ["0 <= len(nums) <= 100,000", "Each integer is between -1,000,000,000 and 1,000,000,000."],
+    "starter": "class Solution:\n    def longestConsecutive(self, nums: List[int]) -> int:\n        pass\n",
+    "method": "longestConsecutive",
+    "cases": [
+      [[[8, 2, 4, 3, 11, 5]], 4],
+      [[[-2, 0, -1, 0]], 3],
+      [[[]], 0],
+      [[[4, 4, 4]], 1],
+      [[[1, 2, 8, 9, 10, 11, 100]], 4],
+      [[[-1000000000, 1000000000, -999999999]], 2]
+    ]
+  },
+  {
+    "id": 269,
+    "title": "Alien Dictionary",
+    "topic": "Graph",
+    "difficulty": "Hard",
+    "description": "The words are presented in lexicographic order under an unknown ordering of the lowercase letters. Return any letter ordering that explains the words. Include every distinct letter in the input exactly once. If no such ordering exists, return an empty string. A word that is a prefix of another must appear first.",
+    "constraints": ["There are 1 to 100 words.", "Each word contains 1 to 100 lowercase English letters."],
+    "starter": "class Solution:\n    def alienOrder(self, words: List[str]) -> str:\n        pass\n",
+    "method": "alienOrder",
+    "compare": "alien",
+    "cases": [
+      [[["za", "zb", "ca", "cb"]], "zabc"],
+      [[["bca", "bc"]], ""],
+      [[["x", "y", "x"]], ""],
+      [[["dog"]], "dgo"],
+      [[["a", "a", "ab", "ac"]], "abc"],
+      [[["k", "ka", "kb", "l"]], "abkl"]
+    ]
+  },
+  {
+    "id": 261,
+    "title": "Graph Valid Tree",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "The undirected graph has n vertices labeled 0 through n - 1. Return whether the edges form one connected graph with no cycles.",
+    "constraints": ["1 <= n <= 2,000", "There are at most 5,000 edges.", "Each edge joins two different vertices. Each undirected edge appears once."],
+    "starter": "class Solution:\n    def validTree(self, n: int, edges: List[List[int]]) -> bool:\n        pass\n",
+    "method": "validTree",
+    "cases": [
+      [[5, [[1, 0], [0, 2], [2, 4], [3, 2]]], true],
+      [[4, [[0, 1], [1, 2], [2, 0]]], false],
+      [[1, []], true],
+      [[2, []], false],
+      [[4, [[0, 1], [2, 3]]], false],
+      [[4, [[0, 1], [1, 2], [2, 3], [3, 0]]], false]
+    ]
+  },
+  {
+    "id": 323,
+    "title": "Number of Connected Components in an Undirected Graph",
+    "topic": "Graph",
+    "difficulty": "Medium",
+    "description": "There are n vertices labeled 0 through n - 1. Every edge is undirected. Count the groups of vertices that can reach one another, including a group of one for each isolated vertex.",
+    "constraints": ["1 <= n <= 2,000", "There are at most 5,000 edges.", "Each edge joins two different vertices. Each undirected edge appears once."],
+    "starter": "class Solution:\n    def countComponents(self, n: int, edges: List[List[int]]) -> int:\n        pass\n",
+    "method": "countComponents",
+    "cases": [
+      [[6, [[0, 2], [1, 2], [3, 4]]], 3],
+      [[4, [[0, 1], [0, 2], [1, 2], [1, 3]]], 1],
+      [[1, []], 1],
+      [[5, []], 5],
+      [[6, [[0, 1], [1, 2], [2, 0], [4, 5]]], 3]
+    ]
+  },
+  {
+    "id": 57,
+    "title": "Insert Interval",
+    "topic": "Interval",
+    "difficulty": "Medium",
+    "description": "The existing closed intervals are sorted by start time and do not overlap. Insert newInterval, merging every overlap so the result is still sorted and has no overlapping intervals. Closed intervals overlap if they share an endpoint.",
+    "constraints": ["There are 0 to 10,000 existing intervals.", "Each interval [start, end] satisfies 0 <= start <= end <= 100,000."],
+    "starter": "class Solution:\n    def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:\n        pass\n",
+    "method": "insert",
+    "cases": [
+      [[[[1, 4], [7, 9]], [3, 7]], [[1, 9]]],
+      [[[[4, 6], [10, 12]], [0, 1]], [[0, 1], [4, 6], [10, 12]]],
+      [[[], [8, 8]], [[8, 8]]],
+      [[[[1, 10]], [4, 7]], [[1, 10]]],
+      [[[[1, 3], [6, 7]], [8, 9]], [[1, 3], [6, 7], [8, 9]]],
+      [[[[1, 2], [7, 8]], [4, 5]], [[1, 2], [4, 5], [7, 8]]]
+    ]
+  },
+  {
+    "id": 56,
+    "title": "Merge Intervals",
+    "topic": "Interval",
+    "difficulty": "Medium",
+    "description": "Combine overlapping closed intervals until the result consists of disjoint intervals covering the same points as the input. Two intervals that share an endpoint overlap. Return the resulting intervals in any order.",
+    "constraints": ["There are 1 to 10,000 intervals.", "Each interval [start, end] satisfies 0 <= start <= end <= 10,000."],
+    "starter": "class Solution:\n    def merge(self, intervals: List[List[int]]) -> List[List[int]]:\n        pass\n",
+    "method": "merge",
+    "compare": "unordered",
+    "cases": [
+      [[[[9, 11], [2, 5], [4, 8]]], [[2, 8], [9, 11]]],
+      [[[[2, 6], [6, 7]]], [[2, 7]]],
+      [[[[3, 3]]], [[3, 3]]],
+      [[[[1, 20], [2, 3], [4, 7]]], [[1, 20]]],
+      [[[[6, 6], [1, 3], [1, 3], [4, 5]]], [[1, 3], [4, 5], [6, 6]]]
+    ]
+  },
+  {
+    "id": 435,
+    "title": "Non-overlapping Intervals",
+    "topic": "Interval",
+    "difficulty": "Medium",
+    "description": "Return the fewest intervals to remove so every remaining pair is non-overlapping. Intervals can share an endpoint, so [1, 3] and [3, 5] may both remain.",
+    "constraints": ["There are 1 to 100,000 intervals.", "Each interval [start, end] satisfies -50,000 <= start < end <= 50,000."],
+    "starter": "class Solution:\n    def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:\n        pass\n",
+    "method": "eraseOverlapIntervals",
+    "cases": [
+      [[[[1, 10], [2, 3], [3, 6], [6, 9]]], 1],
+      [[[[3, 5], [3, 5], [3, 5]]], 2],
+      [[[[0, 1]]], 0],
+      [[[[4, 7], [1, 4], [-3, 1]]], 0],
+      [[[[-5, 7], [-2, 0], [-1, 3], [0, 2], [2, 4]]], 2]
+    ]
+  },
+  {
+    "id": 252,
+    "title": "Meeting Rooms",
+    "topic": "Interval",
+    "difficulty": "Easy",
+    "description": "Every interval gives a meeting's start and end time. Return whether one person can attend all the meetings. A meeting may begin at the exact time the previous one ends.",
+    "constraints": ["There are 0 to 10,000 meetings.", "Each interval [start, end] satisfies 0 <= start < end <= 1,000,000."],
+    "starter": "class Solution:\n    def canAttendMeetings(self, intervals: List[List[int]]) -> bool:\n        pass\n",
+    "method": "canAttendMeetings",
+    "cases": [
+      [[[[3, 8], [6, 9], [12, 14]]], false],
+      [[[[8, 10], [3, 8]]], true],
+      [[[]], true],
+      [[[[3, 4]]], true],
+      [[[[0, 20], [1, 2], [4, 5]]], false],
+      [[[[1, 2], [1, 2]]], false]
+    ]
+  },
+  {
+    "id": 253,
+    "title": "Meeting Rooms II",
+    "topic": "Interval",
+    "difficulty": "Medium",
+    "description": "Find the smallest number of rooms needed to hold every meeting at its specified start and end time. A room can be reused for a meeting that starts when the previous meeting ends.",
+    "constraints": ["There are 1 to 10,000 meetings.", "Each interval [start, end] satisfies 0 <= start < end <= 1,000,000."],
+    "starter": "class Solution:\n    def minMeetingRooms(self, intervals: List[List[int]]) -> int:\n        pass\n",
+    "method": "minMeetingRooms",
+    "cases": [
+      [[[[0, 14], [3, 8], [7, 9]]], 3],
+      [[[[4, 9], [0, 4], [9, 10]]], 1],
+      [[[[0, 1]]], 1],
+      [[[[2, 4], [2, 4], [2, 7], [4, 6]]], 3],
+      [[[[0, 10], [1, 2], [3, 4], [5, 6]]], 2]
+    ]
+  },
+  {
+    "id": 206,
+    "title": "Reverse Linked List",
+    "topic": "Linked List",
+    "difficulty": "Easy",
+    "description": "Reverse a singly linked list and return the new head. A ListNode has val and next fields. The examples use arrays to show the values in list order.",
+    "constraints": ["The list contains 0 to 5,000 nodes.", "Each value is between -5,000 and 5,000."],
+    "starter": "class Solution:\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        pass\n",
+    "method": "reverseList",
+    "inputs": ["list"],
+    "output": "list",
+    "cases": [
+      [[[1, 4, 7, 8]], [8, 7, 4, 1]],
+      [[[2, 3]], [3, 2]],
+      [[[]], []],
+      [[[0]], [0]],
+      [[[-1, 4, -1, 8, 4]], [4, 8, -1, 4, -1]]
+    ]
+  },
+  {
+    "id": 141,
+    "title": "Linked List Cycle",
+    "topic": "Linked List",
+    "difficulty": "Easy",
+    "description": "Determine whether following next pointers from head can revisit a node. A ListNode has val and next fields. The examples encode the input as [values, position]. If position is -1, the tail points to None. Otherwise the tail points to the node at that zero-based position. Your method receives only head.",
+    "constraints": ["The list contains 0 to 10,000 nodes.", "Each value is between -100,000 and 100,000.", "The position is -1 or a valid zero-based node index."],
+    "starter": "class Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        pass\n",
+    "method": "hasCycle",
+    "inputs": ["cycle"],
+    "cases": [
+      [[[[7, 2, 8, 4], 1]], true],
+      [[[[5, 5, 5], -1]], false],
+      [[[[], -1]], false],
+      [[[[9], 0]], true],
+      [[[[2, 4], 0]], true],
+      [[[[9], -1]], false]
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Merge Two Sorted Lists",
+    "topic": "Linked List",
+    "difficulty": "Easy",
+    "description": "Merge two singly linked lists in nondecreasing order by linking their nodes together. Return the head of the combined list. A ListNode has val and next fields. The examples use arrays to show the values in list order.",
+    "constraints": ["Each input list contains 0 to 50 nodes.", "Each value is between -100 and 100.", "Both lists are sorted in nondecreasing order."],
+    "starter": "class Solution:\n    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:\n        pass\n",
+    "method": "mergeTwoLists",
+    "inputs": ["list", "list"],
+    "output": "list",
+    "cases": [
+      [[[-1, 1, 5], [0, 1, 6]], [-1, 0, 1, 1, 5, 6]],
+      [[[], [1, 2]], [1, 2]],
+      [[[], []], []],
+      [[[0, 0], [0]], [0, 0, 0]],
+      [[[1, 2, 3], [4, 5]], [1, 2, 3, 4, 5]]
+    ]
+  },
+  {
+    "id": 23,
+    "title": "Merge k Sorted Lists",
+    "topic": "Linked List",
+    "difficulty": "Hard",
+    "description": "Merge an array of sorted singly linked lists into one list in nondecreasing order. Return its head. Each entry in lists is a head node or None. A ListNode has val and next fields. The examples display each chain as an array of values.",
+    "constraints": ["There are 0 to 10,000 lists with at most 10,000 nodes in total.", "Each list contains at most 500 nodes.", "Each value is between -10,000 and 10,000."],
+    "starter": "class Solution:\n    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:\n        pass\n",
+    "method": "mergeKLists",
+    "inputs": ["lists"],
+    "output": "list",
+    "cases": [
+      [[[[0, 3], [1], [2, 2, 7]]], [0, 1, 2, 2, 3, 7]],
+      [[[[], [-4, 5], []]], [-4, 5]],
+      [[[]], []],
+      [[[[], []]], []],
+      [[[[-8, -5], [-8, -6], [10], [-8]]], [-8, -8, -8, -6, -5, 10]]
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Remove Nth Node From End of List",
+    "topic": "Linked List",
+    "difficulty": "Medium",
+    "description": "Remove the n-th node counting from the end of a singly linked list, where n = 1 removes the last node. Return the head after removal. A ListNode has val and next fields.",
+    "constraints": ["The original list contains 1 to 30 nodes.", "Each value is between 0 and 100.", "1 <= n <= the length of the original list"],
+    "starter": "class Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        pass\n",
+    "method": "removeNthFromEnd",
+    "inputs": ["list", null],
+    "output": "list",
+    "cases": [
+      [[[2, 3, 5, 8, 13], 2], [2, 3, 5, 13]],
+      [[[7, 9], 2], [9]],
+      [[[3], 1], []],
+      [[[3, 1, 4], 1], [3, 1]],
+      [[[0, 0, 1, 1], 3], [0, 1, 1]]
+    ]
+  },
+  {
+    "id": 143,
+    "title": "Reorder List",
+    "topic": "Linked List",
+    "difficulty": "Medium",
+    "description": "Rearrange the nodes by alternating between the front and back of the original list, beginning with the first node. Keep the value stored in each node and change its next pointer as needed. Modify the list in place. The displayed output is the chain after the call.",
+    "constraints": ["The list contains 1 to 50,000 nodes.", "Each value is between 1 and 1,000."],
+    "starter": "class Solution:\n    def reorderList(self, head: Optional[ListNode]) -> None:\n        pass\n",
+    "method": "reorderList",
+    "inputs": ["list"],
+    "output": "list",
+    "mutation": 0,
+    "cases": [
+      [[[3, 6, 9, 12]], [3, 12, 6, 9]],
+      [[[4, 5, 6, 7, 8]], [4, 8, 5, 7, 6]],
+      [[[6]], [6]],
+      [[[6, 7]], [6, 7]],
+      [[[1, 2, 3, 4, 5, 6]], [1, 6, 2, 5, 3, 4]],
+      [[[1, 2, 1, 2, 3, 3, 4]], [1, 4, 2, 3, 1, 3, 2]]
+    ]
+  },
+  {
+    "id": 73,
+    "title": "Set Matrix Zeroes",
+    "topic": "Matrix",
+    "difficulty": "Medium",
+    "description": "For every original zero in the matrix, set its entire row and column to zero. Apply all changes in place. A zero created during the update does not trigger any extra changes. The displayed output is the matrix after the call.",
+    "constraints": ["The matrix is rectangular and each dimension is between 1 and 200.", "Entries are signed 32-bit integers.", "Try to use constant extra space."],
+    "starter": "class Solution:\n    def setZeroes(self, matrix: List[List[int]]) -> None:\n        pass\n",
+    "method": "setZeroes",
+    "mutation": 0,
+    "cases": [
+      [[[[7, 0, 2], [1, 4, 8], [3, 5, 9]]], [[0, 0, 0], [1, 0, 8], [3, 0, 9]]],
+      [[[[1, 2], [3, 4]]], [[1, 2], [3, 4]]],
+      [[[[5, 6, 0, 7]]], [[0, 0, 0, 0]]],
+      [[[[5], [0], [7]]], [[0], [0], [0]]],
+      [[[[0, 4, 6], [1, 5, 9], [8, 7, 0]]], [[0, 0, 0], [0, 5, 0], [0, 0, 0]]],
+      [[[[4, 0], [9, 3], [0, 5]]], [[0, 0], [0, 0], [0, 0]]]
+    ]
+  },
+  {
+    "id": 54,
+    "title": "Spiral Matrix",
+    "topic": "Matrix",
+    "difficulty": "Medium",
+    "description": "Read the matrix clockwise in a spiral. Start at the top-left cell, traverse the top row to the right, and continue inward until every cell has been visited once. Return the values in visit order.",
+    "constraints": ["The matrix is rectangular and each dimension is between 1 and 10.", "Each entry is between -100 and 100."],
+    "starter": "class Solution:\n    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:\n        pass\n",
+    "method": "spiralOrder",
+    "cases": [
+      [[[[1, 2, 3], [4, 5, 6]]], [1, 2, 3, 6, 5, 4]],
+      [[[[1, 2], [3, 4], [5, 6], [7, 8]]], [1, 2, 4, 6, 8, 7, 5, 3]],
+      [[[[-1]]], [-1]],
+      [[[[1], [2], [3]]], [1, 2, 3]],
+      [[[[1, 2, 3]]], [1, 2, 3]],
+      [[[[1, 2, 3], [4, 5, 6], [7, 8, 9]]], [1, 2, 3, 6, 9, 8, 7, 4, 5]]
+    ]
+  },
+  {
+    "id": 48,
+    "title": "Rotate Image",
+    "topic": "Matrix",
+    "difficulty": "Medium",
+    "description": "Rotate the square matrix 90 degrees clockwise. Write the result into the original matrix without allocating another matrix. The displayed output is the matrix after the call.",
+    "constraints": ["The matrix is n by n with 1 <= n <= 20.", "Each entry is between -1,000 and 1,000."],
+    "starter": "class Solution:\n    def rotate(self, matrix: List[List[int]]) -> None:\n        pass\n",
+    "method": "rotate",
+    "mutation": 0,
+    "cases": [
+      [[[[4, 7], [1, 8]]], [[1, 4], [8, 7]]],
+      [[[[0, 1, 2], [3, 4, 5], [6, 7, 8]]], [[6, 3, 0], [7, 4, 1], [8, 5, 2]]],
+      [[[[9]]], [[9]]],
+      [[[[-1, 0], [0, -1]]], [[0, -1], [-1, 0]]],
+      [[[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]]], [[13, 9, 5, 1], [14, 10, 6, 2], [15, 11, 7, 3], [16, 12, 8, 4]]]
+    ]
+  },
+  {
+    "id": 79,
+    "title": "Word Search",
+    "topic": "Matrix",
+    "difficulty": "Medium",
+    "description": "Return whether a path of cells spells word. Each step can move one cell horizontally or vertically. Within a single path, each cell may be used at most once.",
+    "constraints": ["The board is rectangular and each dimension is between 1 and 6.", "The word has 1 to 15 characters.", "The board and the word contain English letters and are case-sensitive."],
+    "starter": "class Solution:\n    def exist(self, board: List[List[str]], word: str) -> bool:\n        pass\n",
+    "method": "exist",
+    "cases": [
+      [[[["C", "A", "T"], ["R", "R", "R"], ["D", "O", "G"]], "CAR"], true],
+      [[[["A", "B", "C"], ["D", "E", "F"]], "AE"], false],
+      [[[["A"]], "a"], false],
+      [[[["A"]], "A"], true],
+      [[[["A", "B"]], "ABA"], false],
+      [[[["A", "A", "B"], ["B", "C", "A"], ["D", "A", "C"]], "AABCA"], true]
+    ]
+  }
+]

@@ -1,0 +1,2485 @@
+[
+  {
+    "id": 3,
+    "title": "Longest Substring Without Repeating Characters",
+    "topic": "String",
+    "difficulty": "Medium",
+    "description": "Find the length of the longest contiguous substring of s in which every character is distinct.",
+    "constraints": [
+      "0 <= len(s) <= 50,000.",
+      "The string may contain letters, digits, spaces, and symbols."
+    ],
+    "starter": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        pass\n",
+    "method": "lengthOfLongestSubstring",
+    "cases": [
+      [
+        [
+          "abcabca"
+        ],
+        3
+      ],
+      [
+        [
+          "pwwkewz"
+        ],
+        4
+      ],
+      [
+        [
+          ""
+        ],
+        0
+      ],
+      [
+        [
+          "bbbbb"
+        ],
+        1
+      ],
+      [
+        [
+          "abba"
+        ],
+        2
+      ],
+      [
+        [
+          "a 1!a"
+        ],
+        4
+      ]
+    ]
+  },
+  {
+    "id": 424,
+    "title": "Longest Repeating Character Replacement",
+    "topic": "String",
+    "difficulty": "Medium",
+    "description": "You may replace at most k characters in s with uppercase letters of your choice. Return the greatest length of a contiguous substring that can consist of a single repeated character after these replacements.",
+    "constraints": [
+      "1 <= len(s) <= 100,000.",
+      "s contains uppercase English letters.",
+      "0 <= k <= len(s)."
+    ],
+    "starter": "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        pass\n",
+    "method": "characterReplacement",
+    "cases": [
+      [
+        [
+          "ABBBAA",
+          1
+        ],
+        4
+      ],
+      [
+        [
+          "ABABAB",
+          2
+        ],
+        5
+      ],
+      [
+        [
+          "ABCDE",
+          0
+        ],
+        1
+      ],
+      [
+        [
+          "AAAA",
+          0
+        ],
+        4
+      ],
+      [
+        [
+          "AABABBA",
+          1
+        ],
+        4
+      ],
+      [
+        [
+          "ABC",
+          3
+        ],
+        3
+      ]
+    ]
+  },
+  {
+    "id": 76,
+    "title": "Minimum Window Substring",
+    "topic": "String",
+    "difficulty": "Hard",
+    "description": "Find the shortest contiguous substring of s that contains all characters of t, including their multiplicities. Return an empty string when no such window exists. The shortest window is unique whenever one exists.",
+    "constraints": [
+      "1 <= len(s), len(t) <= 100,000.",
+      "Both strings contain uppercase and lowercase English letters. Matching is case-sensitive."
+    ],
+    "starter": "class Solution:\n    def minWindow(self, s: str, t: str) -> str:\n        pass\n",
+    "method": "minWindow",
+    "cases": [
+      [
+        [
+          "AZBCBA",
+          "ABC"
+        ],
+        "CBA"
+      ],
+      [
+        [
+          "cabbaa",
+          "aab"
+        ],
+        "baa"
+      ],
+      [
+        [
+          "ab",
+          "aa"
+        ],
+        ""
+      ],
+      [
+        [
+          "x",
+          "x"
+        ],
+        "x"
+      ],
+      [
+        [
+          "AaBb",
+          "ab"
+        ],
+        "aBb"
+      ],
+      [
+        [
+          "zzbaaac",
+          "aaa"
+        ],
+        "aaa"
+      ]
+    ]
+  },
+  {
+    "id": 242,
+    "title": "Valid Anagram",
+    "topic": "String",
+    "difficulty": "Easy",
+    "description": "Return whether s and t contain exactly the same characters with the same frequencies.",
+    "constraints": [
+      "1 <= len(s), len(t) <= 50,000.",
+      "Both strings contain lowercase English letters."
+    ],
+    "starter": "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        pass\n",
+    "method": "isAnagram",
+    "cases": [
+      [
+        [
+          "heart",
+          "earth"
+        ],
+        true
+      ],
+      [
+        [
+          "tape",
+          "patez"
+        ],
+        false
+      ],
+      [
+        [
+          "aab",
+          "abb"
+        ],
+        false
+      ],
+      [
+        [
+          "q",
+          "q"
+        ],
+        true
+      ],
+      [
+        [
+          "night",
+          "thing"
+        ],
+        true
+      ]
+    ]
+  },
+  {
+    "id": 49,
+    "title": "Group Anagrams",
+    "topic": "String",
+    "difficulty": "Medium",
+    "description": "Partition the input strings into groups. Two strings belong to the same group exactly when they contain the same characters with the same frequencies. Both the groups and the strings within each group may appear in any order. Keep duplicate strings.",
+    "constraints": [
+      "1 <= len(strs) <= 10,000.",
+      "Each string has at most 100 characters and uses lowercase English letters."
+    ],
+    "starter": "class Solution:\n    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:\n        pass\n",
+    "compare": "nested_unordered",
+    "method": "groupAnagrams",
+    "cases": [
+      [
+        [
+          [
+            "art",
+            "rat",
+            "bat",
+            "tar",
+            "tab",
+            "arc"
+          ]
+        ],
+        [
+          [
+            "art",
+            "rat",
+            "tar"
+          ],
+          [
+            "bat",
+            "tab"
+          ],
+          [
+            "arc"
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            "",
+            "b",
+            ""
+          ]
+        ],
+        [
+          [
+            "",
+            ""
+          ],
+          [
+            "b"
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            "a"
+          ]
+        ],
+        [
+          [
+            "a"
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            "aab",
+            "aba",
+            "baa",
+            "abb"
+          ]
+        ],
+        [
+          [
+            "aab",
+            "aba",
+            "baa"
+          ],
+          [
+            "abb"
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            "z",
+            "y",
+            "x"
+          ]
+        ],
+        [
+          [
+            "z"
+          ],
+          [
+            "y"
+          ],
+          [
+            "x"
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Valid Parentheses",
+    "topic": "String",
+    "difficulty": "Easy",
+    "description": "Check whether every opening delimiter is closed by the matching type and in the reverse order in which it was opened. The delimiter pairs are (), [], and {}.",
+    "constraints": [
+      "1 <= len(s) <= 10,000.",
+      "s contains only the six delimiter characters."
+    ],
+    "starter": "class Solution:\n    def isValid(self, s: str) -> bool:\n        pass\n",
+    "method": "isValid",
+    "cases": [
+      [
+        [
+          "{[()]}[]"
+        ],
+        true
+      ],
+      [
+        [
+          "([)]"
+        ],
+        false
+      ],
+      [
+        [
+          "]"
+        ],
+        false
+      ],
+      [
+        [
+          "((("
+        ],
+        false
+      ],
+      [
+        [
+          "{}[()]"
+        ],
+        true
+      ],
+      [
+        [
+          "(]"
+        ],
+        false
+      ]
+    ]
+  },
+  {
+    "id": 125,
+    "title": "Valid Palindrome",
+    "topic": "String",
+    "difficulty": "Easy",
+    "description": "Discard all characters except letters and digits, then compare the remaining text with its reversal while ignoring letter case. Return whether they match.",
+    "constraints": [
+      "1 <= len(s) <= 200,000.",
+      "s contains only printable ASCII characters."
+    ],
+    "starter": "class Solution:\n    def isPalindrome(self, s: str) -> bool:\n        pass\n",
+    "method": "isPalindrome",
+    "cases": [
+      [
+        [
+          "Never odd or even."
+        ],
+        true
+      ],
+      [
+        [
+          "A1 b"
+        ],
+        false
+      ],
+      [
+        [
+          ", . !"
+        ],
+        true
+      ],
+      [
+        [
+          "0P"
+        ],
+        false
+      ],
+      [
+        [
+          "Q"
+        ],
+        true
+      ],
+      [
+        [
+          "4#4"
+        ],
+        true
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Longest Palindromic Substring",
+    "topic": "String",
+    "difficulty": "Medium",
+    "description": "Return a longest contiguous substring of s that reads the same forward and backward. When multiple substrings tie for the maximum length, any of them is valid.",
+    "constraints": [
+      "1 <= len(s) <= 1,000.",
+      "s contains English letters and digits."
+    ],
+    "starter": "class Solution:\n    def longestPalindrome(self, s: str) -> str:\n        pass\n",
+    "compare": "any_of",
+    "method": "longestPalindrome",
+    "cases": [
+      [
+        [
+          "abacdc"
+        ],
+        [
+          "aba",
+          "cdc"
+        ]
+      ],
+      [
+        [
+          "fabbagh"
+        ],
+        [
+          "abba"
+        ]
+      ],
+      [
+        [
+          "q"
+        ],
+        [
+          "q"
+        ]
+      ],
+      [
+        [
+          "abcd"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      ],
+      [
+        [
+          "aaaaa"
+        ],
+        [
+          "aaaaa"
+        ]
+      ],
+      [
+        [
+          "p12321q"
+        ],
+        [
+          "12321"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 647,
+    "title": "Palindromic Substrings",
+    "topic": "String",
+    "difficulty": "Medium",
+    "description": "Count all contiguous substrings of s that read the same forward and backward. Equal text at different positions counts separately.",
+    "constraints": [
+      "1 <= len(s) <= 1,000.",
+      "s contains lowercase English letters."
+    ],
+    "starter": "class Solution:\n    def countSubstrings(self, s: str) -> int:\n        pass\n",
+    "method": "countSubstrings",
+    "cases": [
+      [
+        [
+          "abba"
+        ],
+        6
+      ],
+      [
+        [
+          "aaaa"
+        ],
+        10
+      ],
+      [
+        [
+          "abcde"
+        ],
+        5
+      ],
+      [
+        [
+          "z"
+        ],
+        1
+      ],
+      [
+        [
+          "racecar"
+        ],
+        10
+      ],
+      [
+        [
+          "ababa"
+        ],
+        9
+      ]
+    ]
+  },
+  {
+    "id": 271,
+    "title": "Encode and Decode Strings",
+    "topic": "String",
+    "difficulty": "Medium",
+    "description": "Implement encode to turn a list of strings into one string. Implement decode to reconstruct the original list from that string. Choose any encoding that preserves item boundaries, order, and empty strings. The judge checks that encode returns a string and that decoding it reconstructs the list.",
+    "constraints": [
+      "0 <= len(strs) <= 200.",
+      "Each item contains up to 200 characters and may include Unicode, whitespace, or separators."
+    ],
+    "starter": "class Codec:\n    def encode(self, strs: list[str]) -> str:\n        pass\n\n    def decode(self, s: str) -> list[str]:\n        pass\n",
+    "mode": "string_codec",
+    "class_name": "Codec",
+    "cases": [
+      [
+        [
+          [
+            "alpha",
+            "beta"
+          ]
+        ],
+        [
+          "alpha",
+          "beta"
+        ]
+      ],
+      [
+        [
+          [
+            "",
+            "8:abc",
+            "one\ntwo"
+          ]
+        ],
+        [
+          "",
+          "8:abc",
+          "one\ntwo"
+        ]
+      ],
+      [
+        [
+          []
+        ],
+        []
+      ],
+      [
+        [
+          [
+            ""
+          ]
+        ],
+        [
+          ""
+        ]
+      ],
+      [
+        [
+          [
+            "é",
+            "🐍",
+            "a\u0000b"
+          ]
+        ],
+        [
+          "é",
+          "🐍",
+          "a\u0000b"
+        ]
+      ],
+      [
+        [
+          [
+            "a",
+            "a",
+            "::",
+            "11"
+          ]
+        ],
+        [
+          "a",
+          "a",
+          "::",
+          "11"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 104,
+    "title": "Maximum Depth of Binary Tree",
+    "topic": "Tree",
+    "difficulty": "Easy",
+    "description": "Return the number of nodes along the longest path from the root to a leaf. An empty tree has depth zero.",
+    "constraints": [
+      "The tree contains 0 to 10,000 nodes.",
+      "-100 <= node value <= 100."
+    ],
+    "starter": "class Solution:\n    def maxDepth(self, root: TreeNode | None) -> int:\n        pass\n",
+    "inputs": [
+      "tree"
+    ],
+    "method": "maxDepth",
+    "cases": [
+      [
+        [
+          [
+            5,
+            2,
+            9,
+            null,
+            3
+          ]
+        ],
+        3
+      ],
+      [
+        [
+          []
+        ],
+        0
+      ],
+      [
+        [
+          [
+            -1
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            1,
+            null,
+            2,
+            null,
+            3,
+            null,
+            4
+          ]
+        ],
+        4
+      ],
+      [
+        [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        ],
+        3
+      ]
+    ]
+  },
+  {
+    "id": 100,
+    "title": "Same Tree",
+    "topic": "Tree",
+    "difficulty": "Easy",
+    "description": "Return whether the two trees have the same structure and equal values at every corresponding node.",
+    "constraints": [
+      "Each tree contains 0 to 100 nodes.",
+      "-10,000 <= node value <= 10,000."
+    ],
+    "starter": "class Solution:\n    def isSameTree(self, p: TreeNode | None, q: TreeNode | None) -> bool:\n        pass\n",
+    "inputs": [
+      "tree",
+      "tree"
+    ],
+    "method": "isSameTree",
+    "cases": [
+      [
+        [
+          [
+            4,
+            1,
+            6
+          ],
+          [
+            4,
+            1,
+            6
+          ]
+        ],
+        true
+      ],
+      [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            null,
+            2
+          ]
+        ],
+        false
+      ],
+      [
+        [
+          [],
+          []
+        ],
+        true
+      ],
+      [
+        [
+          [],
+          [
+            0
+          ]
+        ],
+        false
+      ],
+      [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            4
+          ]
+        ],
+        false
+      ]
+    ]
+  },
+  {
+    "id": 226,
+    "title": "Invert Binary Tree",
+    "topic": "Tree",
+    "difficulty": "Easy",
+    "description": "Swap the left and right children at every node in the tree. Return the root of the resulting mirror image.",
+    "constraints": [
+      "The tree contains 0 to 100 nodes.",
+      "-100 <= node value <= 100."
+    ],
+    "starter": "class Solution:\n    def invertTree(self, root: TreeNode | None) -> TreeNode | None:\n        pass\n",
+    "inputs": [
+      "tree"
+    ],
+    "output": "tree",
+    "method": "invertTree",
+    "cases": [
+      [
+        [
+          [
+            6,
+            2,
+            9,
+            1,
+            null,
+            8
+          ]
+        ],
+        [
+          6,
+          9,
+          2,
+          null,
+          8,
+          null,
+          1
+        ]
+      ],
+      [
+        [
+          []
+        ],
+        []
+      ],
+      [
+        [
+          [
+            7
+          ]
+        ],
+        [
+          7
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            2,
+            null,
+            3
+          ]
+        ],
+        [
+          1,
+          null,
+          2,
+          null,
+          3
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        ],
+        [
+          1,
+          3,
+          2,
+          7,
+          6,
+          5,
+          4
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 124,
+    "title": "Binary Tree Maximum Path Sum",
+    "topic": "Tree",
+    "difficulty": "Hard",
+    "description": "A path is a nonempty sequence of distinct nodes with an edge between consecutive nodes. It may start and end anywhere in the tree. Return the largest sum of node values on any path.",
+    "constraints": [
+      "The tree contains 1 to 30,000 nodes.",
+      "-1,000 <= node value <= 1,000."
+    ],
+    "starter": "class Solution:\n    def maxPathSum(self, root: TreeNode | None) -> int:\n        pass\n",
+    "inputs": [
+      "tree"
+    ],
+    "method": "maxPathSum",
+    "cases": [
+      [
+        [
+          [
+            3,
+            2,
+            5
+          ]
+        ],
+        10
+      ],
+      [
+        [
+          [
+            -8,
+            3,
+            10,
+            null,
+            null,
+            6,
+            4
+          ]
+        ],
+        20
+      ],
+      [
+        [
+          [
+            -7
+          ]
+        ],
+        -7
+      ],
+      [
+        [
+          [
+            -2,
+            -5,
+            -1
+          ]
+        ],
+        -1
+      ],
+      [
+        [
+          [
+            6,
+            -2,
+            3,
+            8,
+            null,
+            null,
+            4
+          ]
+        ],
+        19
+      ],
+      [
+        [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        0
+      ]
+    ]
+  },
+  {
+    "id": 102,
+    "title": "Binary Tree Level Order Traversal",
+    "topic": "Tree",
+    "difficulty": "Medium",
+    "description": "Return one list of node values per depth, starting at the root. Within each depth, read nodes from left to right.",
+    "constraints": [
+      "The tree contains 0 to 2,000 nodes.",
+      "-1,000 <= node value <= 1,000."
+    ],
+    "starter": "class Solution:\n    def levelOrder(self, root: TreeNode | None) -> list[list[int]]:\n        pass\n",
+    "inputs": [
+      "tree"
+    ],
+    "method": "levelOrder",
+    "cases": [
+      [
+        [
+          [
+            8,
+            2,
+            13,
+            null,
+            5,
+            10
+          ]
+        ],
+        [
+          [
+            8
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            5,
+            10
+          ]
+        ]
+      ],
+      [
+        [
+          []
+        ],
+        []
+      ],
+      [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            null,
+            2,
+            null,
+            3
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            0,
+            -1,
+            -1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            2,
+            3,
+            4,
+            5
+          ]
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 297,
+    "title": "Serialize and Deserialize Binary Tree",
+    "topic": "Tree",
+    "difficulty": "Hard",
+    "description": "Implement serialize to turn a binary tree into a string, and deserialize to reconstruct a tree with the original structure and values. Choose your own string format. The judge passes the serialized string to deserialize and compares the result with the original tree.",
+    "constraints": [
+      "The tree contains 0 to 10,000 nodes.",
+      "-1,000 <= node value <= 1,000."
+    ],
+    "starter": "class Codec:\n    def serialize(self, root: TreeNode | None) -> str:\n        pass\n\n    def deserialize(self, data: str) -> TreeNode | None:\n        pass\n",
+    "mode": "tree_codec",
+    "class_name": "Codec",
+    "cases": [
+      [
+        [
+          [
+            7,
+            3,
+            9,
+            null,
+            4
+          ]
+        ],
+        [
+          7,
+          3,
+          9,
+          null,
+          4
+        ]
+      ],
+      [
+        [
+          []
+        ],
+        []
+      ],
+      [
+        [
+          [
+            -3
+          ]
+        ],
+        [
+          -3
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            null,
+            2,
+            3,
+            null,
+            -4
+          ]
+        ],
+        [
+          1,
+          null,
+          2,
+          3,
+          null,
+          -4
+        ]
+      ],
+      [
+        [
+          [
+            0,
+            0,
+            0,
+            null,
+            null,
+            0
+          ]
+        ],
+        [
+          0,
+          0,
+          0,
+          null,
+          null,
+          0
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 572,
+    "title": "Subtree of Another Tree",
+    "topic": "Tree",
+    "difficulty": "Easy",
+    "description": "Return whether some node in root is the root of a tree that matches subRoot exactly in both structure and values. The match includes all descendants of that node.",
+    "constraints": [
+      "root contains 1 to 2,000 nodes. subRoot contains 1 to 1,000 nodes.",
+      "-10,000 <= node value <= 10,000."
+    ],
+    "starter": "class Solution:\n    def isSubtree(self, root: TreeNode | None, subRoot: TreeNode | None) -> bool:\n        pass\n",
+    "inputs": [
+      "tree",
+      "tree"
+    ],
+    "method": "isSubtree",
+    "cases": [
+      [
+        [
+          [
+            8,
+            3,
+            9,
+            1,
+            6
+          ],
+          [
+            3,
+            1,
+            6
+          ]
+        ],
+        true
+      ],
+      [
+        [
+          [
+            8,
+            3,
+            9,
+            1,
+            6,
+            null,
+            null,
+            0
+          ],
+          [
+            3,
+            1,
+            6
+          ]
+        ],
+        false
+      ],
+      [
+        [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        true
+      ],
+      [
+        [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        false
+      ],
+      [
+        [
+          [
+            1,
+            1,
+            null,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        true
+      ]
+    ]
+  },
+  {
+    "id": 105,
+    "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+    "topic": "Tree",
+    "difficulty": "Medium",
+    "description": "Rebuild the tree described by its preorder traversal, which visits root then left then right, and its inorder traversal, which visits left then root then right. Return its root.",
+    "constraints": [
+      "1 <= len(preorder) == len(inorder) <= 3,000.",
+      "The traversals describe the same tree and each node value is unique.",
+      "-3,000 <= node value <= 3,000."
+    ],
+    "starter": "class Solution:\n    def buildTree(self, preorder: list[int], inorder: list[int]) -> TreeNode | None:\n        pass\n",
+    "output": "tree",
+    "method": "buildTree",
+    "cases": [
+      [
+        [
+          [
+            7,
+            3,
+            12,
+            9,
+            15
+          ],
+          [
+            3,
+            7,
+            9,
+            12,
+            15
+          ]
+        ],
+        [
+          7,
+          3,
+          12,
+          null,
+          null,
+          9,
+          15
+        ]
+      ],
+      [
+        [
+          [
+            -6
+          ],
+          [
+            -6
+          ]
+        ],
+        [
+          -6
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          1,
+          null,
+          2,
+          null,
+          3
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        [
+          1,
+          2,
+          null,
+          3
+        ]
+      ],
+      [
+        [
+          [
+            0,
+            -1,
+            -2,
+            3,
+            2
+          ],
+          [
+            -2,
+            -1,
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          0,
+          -1,
+          3,
+          -2,
+          null,
+          2
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 98,
+    "title": "Validate Binary Search Tree",
+    "topic": "Tree",
+    "difficulty": "Medium",
+    "description": "Return whether the tree obeys the strict binary search tree ordering rule. At each node, every value in its left subtree must be smaller and every value in its right subtree must be larger.",
+    "constraints": [
+      "The tree contains 1 to 10,000 nodes.",
+      "Node values are signed 32-bit integers."
+    ],
+    "starter": "class Solution:\n    def isValidBST(self, root: TreeNode | None) -> bool:\n        pass\n",
+    "inputs": [
+      "tree"
+    ],
+    "method": "isValidBST",
+    "cases": [
+      [
+        [
+          [
+            8,
+            3,
+            10,
+            1,
+            6
+          ]
+        ],
+        true
+      ],
+      [
+        [
+          [
+            8,
+            3,
+            10,
+            null,
+            null,
+            6,
+            12
+          ]
+        ],
+        false
+      ],
+      [
+        [
+          [
+            2,
+            2,
+            3
+          ]
+        ],
+        false
+      ],
+      [
+        [
+          [
+            -2147483648
+          ]
+        ],
+        true
+      ],
+      [
+        [
+          [
+            0,
+            -2147483648,
+            2147483647
+          ]
+        ],
+        true
+      ],
+      [
+        [
+          [
+            5,
+            1,
+            9,
+            null,
+            7
+          ]
+        ],
+        false
+      ]
+    ]
+  },
+  {
+    "id": 230,
+    "title": "Kth Smallest Element in a BST",
+    "topic": "Tree",
+    "difficulty": "Medium",
+    "description": "Return the kth smallest value in the binary search tree, with k counted from one.",
+    "constraints": [
+      "The tree contains n nodes, with 1 <= k <= n <= 10,000.",
+      "0 <= node value <= 10,000."
+    ],
+    "starter": "class Solution:\n    def kthSmallest(self, root: TreeNode | None, k: int) -> int:\n        pass\n",
+    "inputs": [
+      "tree",
+      null
+    ],
+    "method": "kthSmallest",
+    "cases": [
+      [
+        [
+          [
+            8,
+            3,
+            10,
+            1,
+            6
+          ],
+          3
+        ],
+        6
+      ],
+      [
+        [
+          [
+            5,
+            2,
+            9,
+            null,
+            3
+          ],
+          4
+        ],
+        9
+      ],
+      [
+        [
+          [
+            2
+          ],
+          1
+        ],
+        2
+      ],
+      [
+        [
+          [
+            4,
+            2,
+            null,
+            1,
+            3
+          ],
+          1
+        ],
+        1
+      ],
+      [
+        [
+          [
+            1,
+            0,
+            8,
+            null,
+            null,
+            4,
+            9
+          ],
+          4
+        ],
+        8
+      ]
+    ]
+  },
+  {
+    "id": 235,
+    "title": "Lowest Common Ancestor of a Binary Search Tree",
+    "topic": "Tree",
+    "difficulty": "Medium",
+    "description": "Return the deepest node that is an ancestor of both p and q. A node is its own ancestor. The inputs show p and q by value, and your method receives the corresponding nodes.",
+    "constraints": [
+      "The tree contains 2 to 100,000 nodes.",
+      "Node values are unique.",
+      "p and q are distinct nodes in the tree."
+    ],
+    "starter": "class Solution:\n    def lowestCommonAncestor(self, root: TreeNode, p: TreeNode, q: TreeNode) -> TreeNode:\n        pass\n",
+    "inputs": [
+      "tree",
+      "bst_value",
+      "bst_value"
+    ],
+    "output": "node_value",
+    "method": "lowestCommonAncestor",
+    "cases": [
+      [
+        [
+          [
+            8,
+            3,
+            12,
+            1,
+            6,
+            10,
+            14,
+            null,
+            null,
+            4,
+            7
+          ],
+          1,
+          7
+        ],
+        3
+      ],
+      [
+        [
+          [
+            8,
+            3,
+            12,
+            1,
+            6,
+            10,
+            14,
+            null,
+            null,
+            4,
+            7
+          ],
+          3,
+          7
+        ],
+        3
+      ],
+      [
+        [
+          [
+            8,
+            3,
+            12,
+            1,
+            6,
+            10,
+            14,
+            null,
+            null,
+            4,
+            7
+          ],
+          7,
+          10
+        ],
+        8
+      ],
+      [
+        [
+          [
+            8,
+            3,
+            12,
+            1,
+            6,
+            10,
+            14,
+            null,
+            null,
+            4,
+            7
+          ],
+          10,
+          14
+        ],
+        12
+      ],
+      [
+        [
+          [
+            1,
+            null,
+            2
+          ],
+          2,
+          1
+        ],
+        1
+      ]
+    ]
+  },
+  {
+    "id": 208,
+    "title": "Implement Trie (Prefix Tree)",
+    "topic": "Tree",
+    "difficulty": "Medium",
+    "description": "Implement insert to store a word, search to test whether the complete word has been stored, and startsWith to test whether any stored word begins with the given prefix.",
+    "constraints": [
+      "Words and prefixes contain 1 to 2,000 lowercase English letters.",
+      "There are at most 30,000 operations."
+    ],
+    "starter": "class Trie:\n    def __init__(self):\n        pass\n\n    def insert(self, word: str) -> None:\n        pass\n\n    def search(self, word: str) -> bool:\n        pass\n\n    def startsWith(self, prefix: str) -> bool:\n        pass\n",
+    "mode": "operations",
+    "class_name": "Trie",
+    "cases": [
+      [
+        [
+          [
+            "Trie",
+            "insert",
+            "search",
+            "startsWith",
+            "search"
+          ],
+          [
+            [],
+            [
+              "maple"
+            ],
+            [
+              "map"
+            ],
+            [
+              "map"
+            ],
+            [
+              "maple"
+            ]
+          ]
+        ],
+        [
+          null,
+          null,
+          false,
+          true,
+          true
+        ]
+      ],
+      [
+        [
+          [
+            "Trie",
+            "search",
+            "startsWith",
+            "insert",
+            "search"
+          ],
+          [
+            [],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        [
+          null,
+          false,
+          false,
+          null,
+          true
+        ]
+      ],
+      [
+        [
+          [
+            "Trie",
+            "insert",
+            "insert",
+            "search",
+            "search",
+            "startsWith"
+          ],
+          [
+            [],
+            [
+              "cat"
+            ],
+            [
+              "car"
+            ],
+            [
+              "car"
+            ],
+            [
+              "cab"
+            ],
+            [
+              "catz"
+            ]
+          ]
+        ],
+        [
+          null,
+          null,
+          null,
+          true,
+          false,
+          false
+        ]
+      ],
+      [
+        [
+          [
+            "Trie",
+            "insert",
+            "insert",
+            "insert",
+            "search",
+            "startsWith"
+          ],
+          [
+            [],
+            [
+              "to"
+            ],
+            [
+              "ton"
+            ],
+            [
+              "to"
+            ],
+            [
+              "to"
+            ],
+            [
+              "ton"
+            ]
+          ]
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          true,
+          true
+        ]
+      ],
+      [
+        [
+          [
+            "Trie",
+            "insert",
+            "insert",
+            "startsWith",
+            "search",
+            "search"
+          ],
+          [
+            [],
+            [
+              "key"
+            ],
+            [
+              "kite"
+            ],
+            [
+              "ki"
+            ],
+            [
+              "kit"
+            ],
+            [
+              "kite"
+            ]
+          ]
+        ],
+        [
+          null,
+          null,
+          null,
+          true,
+          false,
+          true
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 211,
+    "title": "Design Add and Search Words Data Structure",
+    "topic": "Tree",
+    "difficulty": "Medium",
+    "description": "Implement addWord to store a word. Implement search to test whether a pattern matches any stored word in full. Each dot in a search pattern matches exactly one arbitrary letter.",
+    "constraints": [
+      "Words and patterns contain 1 to 25 characters.",
+      "Stored words use lowercase English letters. Search patterns may contain up to two dots.",
+      "There are at most 10,000 operations."
+    ],
+    "starter": "class WordDictionary:\n    def __init__(self):\n        pass\n\n    def addWord(self, word: str) -> None:\n        pass\n\n    def search(self, word: str) -> bool:\n        pass\n",
+    "mode": "operations",
+    "class_name": "WordDictionary",
+    "cases": [
+      [
+        [
+          [
+            "WordDictionary",
+            "addWord",
+            "addWord",
+            "search",
+            "search"
+          ],
+          [
+            [],
+            [
+              "cap"
+            ],
+            [
+              "can"
+            ],
+            [
+              "ca."
+            ],
+            [
+              ".op"
+            ]
+          ]
+        ],
+        [
+          null,
+          null,
+          null,
+          true,
+          false
+        ]
+      ],
+      [
+        [
+          [
+            "WordDictionary",
+            "search",
+            "addWord",
+            "search",
+            "search"
+          ],
+          [
+            [],
+            [
+              "."
+            ],
+            [
+              "i"
+            ],
+            [
+              "."
+            ],
+            [
+              ".."
+            ]
+          ]
+        ],
+        [
+          null,
+          false,
+          null,
+          true,
+          false
+        ]
+      ],
+      [
+        [
+          [
+            "WordDictionary",
+            "addWord",
+            "addWord",
+            "search",
+            "search",
+            "search"
+          ],
+          [
+            [],
+            [
+              "bend"
+            ],
+            [
+              "band"
+            ],
+            [
+              "b..d"
+            ],
+            [
+              "ben"
+            ],
+            [
+              "band"
+            ]
+          ]
+        ],
+        [
+          null,
+          null,
+          null,
+          true,
+          false,
+          true
+        ]
+      ],
+      [
+        [
+          [
+            "WordDictionary",
+            "addWord",
+            "addWord",
+            "search",
+            "search",
+            "search"
+          ],
+          [
+            [],
+            [
+              "on"
+            ],
+            [
+              "once"
+            ],
+            [
+              "o."
+            ],
+            [
+              "on."
+            ],
+            [
+              "..ce"
+            ]
+          ]
+        ],
+        [
+          null,
+          null,
+          null,
+          true,
+          false,
+          true
+        ]
+      ],
+      [
+        [
+          [
+            "WordDictionary",
+            "addWord",
+            "addWord",
+            "search",
+            "search"
+          ],
+          [
+            [],
+            [
+              "very"
+            ],
+            [
+              "very"
+            ],
+            [
+              "ver."
+            ],
+            [
+              "l.ry"
+            ]
+          ]
+        ],
+        [
+          null,
+          null,
+          null,
+          true,
+          false
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 212,
+    "title": "Word Search II",
+    "topic": "Tree",
+    "difficulty": "Hard",
+    "description": "Find every dictionary word that can be traced through the board. Consecutive letters must be horizontally or vertically adjacent. A path may use each cell at most once. Return each found word once, in any order.",
+    "constraints": [
+      "The board has 1 to 12 rows and 1 to 12 columns.",
+      "The dictionary has 1 to 30,000 distinct words, each with 1 to 10 letters.",
+      "The board and dictionary contain lowercase English letters."
+    ],
+    "starter": "class Solution:\n    def findWords(self, board: list[list[str]], words: list[str]) -> list[str]:\n        pass\n",
+    "compare": "unordered",
+    "method": "findWords",
+    "cases": [
+      [
+        [
+          [
+            [
+              "c",
+              "a",
+              "t"
+            ],
+            [
+              "d",
+              "o",
+              "g"
+            ]
+          ],
+          [
+            "cat",
+            "dog",
+            "cod",
+            "tag",
+            "do"
+          ]
+        ],
+        [
+          "cat",
+          "dog",
+          "do"
+        ]
+      ],
+      [
+        [
+          [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "c",
+              "d"
+            ]
+          ],
+          [
+            "acdb",
+            "abcd",
+            "a",
+            "abba"
+          ]
+        ],
+        [
+          "acdb",
+          "a"
+        ]
+      ],
+      [
+        [
+          [
+            [
+              "x"
+            ]
+          ],
+          [
+            "x",
+            "xx",
+            "z"
+          ]
+        ],
+        [
+          "x"
+        ]
+      ],
+      [
+        [
+          [
+            [
+              "a",
+              "a"
+            ],
+            [
+              "a",
+              "a"
+            ]
+          ],
+          [
+            "a",
+            "aa",
+            "aaaa",
+            "aaaaa"
+          ]
+        ],
+        [
+          "a",
+          "aa",
+          "aaaa"
+        ]
+      ],
+      [
+        [
+          [
+            [
+              "x",
+              "y",
+              "z"
+            ]
+          ],
+          [
+            "xyz",
+            "zyx",
+            "yxz"
+          ]
+        ],
+        [
+          "xyz",
+          "zyx"
+        ]
+      ],
+      [
+        [
+          [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          [
+            "c",
+            "aaa"
+          ]
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": 347,
+    "title": "Top K Frequent Elements",
+    "topic": "Heap",
+    "difficulty": "Medium",
+    "description": "Return the k distinct values that occur most often in nums. The input guarantees a unique set of k values. Return them in any order.",
+    "constraints": [
+      "1 <= len(nums) <= 100,000.",
+      "-10,000 <= nums[i] <= 10,000.",
+      "1 <= k <= the number of distinct values."
+    ],
+    "starter": "class Solution:\n    def topKFrequent(self, nums: list[int], k: int) -> list[int]:\n        pass\n",
+    "compare": "unordered",
+    "method": "topKFrequent",
+    "cases": [
+      [
+        [
+          [
+            7,
+            4,
+            7,
+            6,
+            4,
+            7
+          ],
+          2
+        ],
+        [
+          7,
+          4
+        ]
+      ],
+      [
+        [
+          [
+            0
+          ],
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          [
+            -2,
+            -2,
+            4,
+            4,
+            9,
+            9,
+            9
+          ],
+          3
+        ],
+        [
+          -2,
+          4,
+          9
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      [
+        [
+          [
+            0,
+            1,
+            0,
+            1,
+            2
+          ],
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "id": 295,
+    "title": "Find Median from Data Stream",
+    "topic": "Heap",
+    "difficulty": "Hard",
+    "description": "Implement addNum to append an integer to the stream and findMedian to report its current median. For a stream with odd length, the median is the middle sorted value. For an even length, average the two middle sorted values.",
+    "constraints": [
+      "-100,000 <= num <= 100,000.",
+      "findMedian is called only after at least one number has been added.",
+      "There are at most 50,000 operations."
+    ],
+    "starter": "class MedianFinder:\n    def __init__(self):\n        pass\n\n    def addNum(self, num: int) -> None:\n        pass\n\n    def findMedian(self) -> float:\n        pass\n",
+    "mode": "operations",
+    "class_name": "MedianFinder",
+    "cases": [
+      [
+        [
+          [
+            "MedianFinder",
+            "addNum",
+            "addNum",
+            "findMedian",
+            "addNum",
+            "findMedian"
+          ],
+          [
+            [],
+            [
+              4
+            ],
+            [
+              1
+            ],
+            [],
+            [
+              8
+            ],
+            []
+          ]
+        ],
+        [
+          null,
+          null,
+          null,
+          2.5,
+          null,
+          4.0
+        ]
+      ],
+      [
+        [
+          [
+            "MedianFinder",
+            "addNum",
+            "findMedian",
+            "addNum",
+            "findMedian"
+          ],
+          [
+            [],
+            [
+              -8
+            ],
+            [],
+            [
+              -3
+            ],
+            []
+          ]
+        ],
+        [
+          null,
+          null,
+          -8.0,
+          null,
+          -5.5
+        ]
+      ],
+      [
+        [
+          [
+            "MedianFinder",
+            "addNum",
+            "addNum",
+            "addNum",
+            "findMedian"
+          ],
+          [
+            [],
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ],
+            []
+          ]
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          2.0
+        ]
+      ],
+      [
+        [
+          [
+            "MedianFinder",
+            "addNum",
+            "addNum",
+            "findMedian",
+            "addNum",
+            "findMedian"
+          ],
+          [
+            [],
+            [
+              -100000
+            ],
+            [
+              100000
+            ],
+            [],
+            [
+              1
+            ],
+            []
+          ]
+        ],
+        [
+          null,
+          null,
+          null,
+          0.0,
+          null,
+          1.0
+        ]
+      ],
+      [
+        [
+          [
+            "MedianFinder",
+            "addNum",
+            "addNum",
+            "addNum",
+            "addNum",
+            "findMedian",
+            "findMedian"
+          ],
+          [
+            [],
+            [
+              9
+            ],
+            [
+              8
+            ],
+            [
+              7
+            ],
+            [
+              6
+            ],
+            [],
+            []
+          ]
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          7.5,
+          7.5
+        ]
+      ]
+    ]
+  }
+]

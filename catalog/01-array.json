@@ -1,0 +1,456 @@
+[
+  {
+    "id": 1,
+    "title": "Two Sum",
+    "topic": "Array",
+    "difficulty": "Easy",
+    "description": "Find two distinct positions in nums whose values add up to target. Return the two zero-based indices in either order.",
+    "constraints": ["2 ≤ len(nums) ≤ 10,000", "Each value and target are between −10⁹ and 10⁹.", "Exactly one pair of indices is valid."],
+    "starter": "class Solution:\n    def twoSum(self, nums: list[int], target: int) -> list[int]:\n        pass\n",
+    "method": "twoSum",
+    "cases": [
+      [[[4, 7, 12, 3], 10], [1, 3]],
+      [[[5, 5], 10], [0, 1]],
+      [[[-10, 4, -3, 19], 16], [2, 3]],
+      [[[0, 8, 12, 0], 0], [0, 3]],
+      [[[3, 6, 2, 12, 14], 20], [1, 4]]
+    ],
+    "compare": "unordered"
+  },
+  {
+    "id": 121,
+    "title": "Best Time to Buy and Sell Stock",
+    "topic": "Array",
+    "difficulty": "Easy",
+    "description": "Each entry in prices is the stock price on one day. Choose at most one buy and one sale, with the sale strictly after the buy. Return the greatest profit, or 0 if no trade earns money.",
+    "constraints": ["1 ≤ len(prices) ≤ 100,000", "Each price is between 0 and 10,000."],
+    "starter": "class Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        pass\n",
+    "method": "maxProfit",
+    "cases": [
+      [[[8, 3, 6, 2, 9]], 7],
+      [[[9, 7, 6, 3]], 0],
+      [[[1]], 0],
+      [[[5, 5, 5, 5]], 0],
+      [[[0, 2, 10, 1, 8]], 10]
+    ]
+  },
+  {
+    "id": 217,
+    "title": "Contains Duplicate",
+    "topic": "Array",
+    "difficulty": "Easy",
+    "description": "Return True if some integer appears at least twice in nums. Return False if every entry is distinct.",
+    "constraints": ["1 ≤ len(nums) ≤ 100,000", "Each value is between −10⁹ and 10⁹."],
+    "starter": "class Solution:\n    def containsDuplicate(self, nums: list[int]) -> bool:\n        pass\n",
+    "method": "containsDuplicate",
+    "cases": [
+      [[[7, 3, 8, 3]], true],
+      [[[1, 0, -1, 5]], false],
+      [[[9]], false],
+      [[[-2, -2]], true],
+      [[[1000000000, 1, -1000000000, 0, 1000000000]], true]
+    ]
+  },
+  {
+    "id": 238,
+    "title": "Product of Array Except Self",
+    "topic": "Array",
+    "difficulty": "Medium",
+    "description": "Build an array whose element at index i is the product of every value in nums except nums[i]. Return it in index order. Use O(n) time and avoid division. As a follow-up, use O(1) extra space apart from the returned array.",
+    "constraints": ["2 ≤ len(nums) ≤ 100,000", "Each value is between −30 and 30.", "All prefix products, suffix products, and outputs fit in signed 32-bit integers."],
+    "starter": "class Solution:\n    def productExceptSelf(self, nums: list[int]) -> list[int]:\n        pass\n",
+    "method": "productExceptSelf",
+    "cases": [
+      [[[2, 3, 4]], [12, 8, 6]],
+      [[[-2, 0, 3]], [0, -6, 0]],
+      [[[0, 4, 0, -3]], [0, 0, 0, 0]],
+      [[[-2, -3, -4]], [12, 8, 6]],
+      [[[1, -1]], [-1, 1]]
+    ]
+  },
+  {
+    "id": 53,
+    "title": "Maximum Subarray",
+    "topic": "Array",
+    "difficulty": "Medium",
+    "description": "Among all nonempty contiguous segments of nums, return the largest sum.",
+    "constraints": ["1 ≤ len(nums) ≤ 100,000", "Each value is between −10,000 and 10,000."],
+    "starter": "class Solution:\n    def maxSubArray(self, nums: list[int]) -> int:\n        pass\n",
+    "method": "maxSubArray",
+    "cases": [
+      [[[-4, 5, -2, 4, -9, 2]], 7],
+      [[[-7, -2, -9]], -2],
+      [[[0]], 0],
+      [[[3, -10, 4, 5]], 9],
+      [[[2, 0, 3]], 5]
+    ]
+  },
+  {
+    "id": 152,
+    "title": "Maximum Product Subarray",
+    "topic": "Array",
+    "difficulty": "Medium",
+    "description": "Choose a nonempty contiguous segment of nums whose product is as large as possible. Return that product.",
+    "constraints": ["1 ≤ len(nums) ≤ 20,000", "Each value is between −10 and 10.", "Every contiguous segment product fits in a signed 32-bit integer."],
+    "starter": "class Solution:\n    def maxProduct(self, nums: list[int]) -> int:\n        pass\n",
+    "method": "maxProduct",
+    "cases": [
+      [[[2, -3, 4, -2]], 48],
+      [[[-3, 0, -2]], 0],
+      [[[-5]], -5],
+      [[[0, 2, 3, 0, -2, -4]], 8],
+      [[[-2, 3, -4, -1]], 24]
+    ]
+  },
+  {
+    "id": 153,
+    "title": "Find Minimum in Rotated Sorted Array",
+    "topic": "Array",
+    "difficulty": "Medium",
+    "description": "An increasing array of distinct integers was rotated at an unknown boundary. Zero rotation is possible. Return the smallest value in O(log n) time.",
+    "constraints": ["1 ≤ len(nums) ≤ 5,000", "The values are distinct and between −5,000 and 5,000."],
+    "starter": "class Solution:\n    def findMin(self, nums: list[int]) -> int:\n        pass\n",
+    "method": "findMin",
+    "cases": [
+      [[[9, 12, -2, 1, 4]], -2],
+      [[[2, 4, 7]], 2],
+      [[[11]], 11],
+      [[[4, 5, -6]], -6],
+      [[[8, -4, -1, 2]], -4]
+    ]
+  },
+  {
+    "id": 33,
+    "title": "Search in Rotated Sorted Array",
+    "topic": "Array",
+    "difficulty": "Medium",
+    "description": "Search for target in an increasing array that may have been rotated at one boundary. Return its zero-based index, or −1 if absent. Use O(log n) time.",
+    "constraints": ["1 ≤ len(nums) ≤ 5,000", "The values are distinct.", "Each value and target are between −10,000 and 10,000."],
+    "starter": "class Solution:\n    def search(self, nums: list[int], target: int) -> int:\n        pass\n",
+    "method": "search",
+    "cases": [
+      [[[8, 11, -2, 0, 3, 6], 3], 4],
+      [[[5, 8, 1, 2], 6], -1],
+      [[[9], 9], 0],
+      [[[9], 3], -1],
+      [[[-6, -1, 4, 12], 12], 3],
+      [[[6, 8, 10, 2, 4], 6], 0]
+    ]
+  },
+  {
+    "id": 15,
+    "title": "3Sum",
+    "topic": "Array",
+    "difficulty": "Medium",
+    "description": "Find every distinct triple of values from three different positions in nums whose sum is zero. Include each triple once. The triples and the values within each triple may appear in any order.",
+    "constraints": ["3 ≤ len(nums) ≤ 3,000", "Each value is between −100,000 and 100,000."],
+    "starter": "class Solution:\n    def threeSum(self, nums: list[int]) -> list[list[int]]:\n        pass\n",
+    "method": "threeSum",
+    "cases": [
+      [[[-3, 1, 2, 0, -1, 1]], [[-3, 1, 2], [-1, 0, 1]]],
+      [[[0, 0, 0, 0]], [[0, 0, 0]]],
+      [[[1, 1, 4]], []],
+      [[[-2, -2, 0, 2, 2, 4]], [[-2, -2, 4], [-2, 0, 2]]],
+      [[[-1, -1, -1, 2, 2, 2]], [[-1, -1, 2]]]
+    ],
+    "compare": "nested_unordered"
+  },
+  {
+    "id": 11,
+    "title": "Container With Most Water",
+    "topic": "Array",
+    "difficulty": "Medium",
+    "description": "Each height[i] is the height of a vertical wall at horizontal coordinate i. Choose two walls to contain as much water as possible. The area is their horizontal distance times the shorter wall's height. Return the greatest area.",
+    "constraints": ["2 ≤ len(height) ≤ 100,000", "Every height is between 0 and 10,000."],
+    "starter": "class Solution:\n    def maxArea(self, height: list[int]) -> int:\n        pass\n",
+    "method": "maxArea",
+    "cases": [
+      [[[3, 1, 5, 4]], 9],
+      [[[6, 2]], 2],
+      [[[0, 0, 0]], 0],
+      [[[1, 5, 7, 5, 1]], 10],
+      [[[4, 4, 4, 4, 4]], 16]
+    ]
+  },
+  {
+    "id": 371,
+    "title": "Sum of Two Integers",
+    "topic": "Binary",
+    "difficulty": "Medium",
+    "description": "Return the integer sum of a and b. Solve it without using the addition or subtraction operators.",
+    "constraints": ["−1,000 ≤ a, b ≤ 1,000"],
+    "starter": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        pass\n",
+    "method": "getSum",
+    "cases": [
+      [[11, 7], 18],
+      [[-9, 4], -5],
+      [[-5, -8], -13],
+      [[-1000, 1000], 0],
+      [[0, 19], 19],
+      [[1000, 1000], 2000]
+    ]
+  },
+  {
+    "id": 191,
+    "title": "Number of 1 Bits",
+    "topic": "Binary",
+    "difficulty": "Easy",
+    "description": "Count the set bits in the unsigned 32-bit representation of n. For example, decimal 13 is binary 1101 and has three set bits.",
+    "constraints": ["0 ≤ n < 2³²", "The argument is supplied as a Python integer."],
+    "starter": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        pass\n",
+    "method": "hammingWeight",
+    "cases": [
+      [[13], 3],
+      [[16], 1],
+      [[0], 0],
+      [[2147483648], 1],
+      [[4294967295], 32],
+      [[2147483647], 31]
+    ]
+  },
+  {
+    "id": 338,
+    "title": "Counting Bits",
+    "topic": "Binary",
+    "difficulty": "Easy",
+    "description": "Return a list of length n + 1. At index i, store the number of 1 bits in the binary representation of i. As a follow-up, build the list in O(n) time without using a built-in bit counter.",
+    "constraints": ["0 ≤ n ≤ 100,000"],
+    "starter": "class Solution:\n    def countBits(self, n: int) -> list[int]:\n        pass\n",
+    "method": "countBits",
+    "cases": [
+      [[4], [0, 1, 1, 2, 1]],
+      [[0], [0]],
+      [[1], [0, 1]],
+      [[8], [0, 1, 1, 2, 1, 2, 2, 3, 1]],
+      [[15], [0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4]]
+    ]
+  },
+  {
+    "id": 268,
+    "title": "Missing Number",
+    "topic": "Binary",
+    "difficulty": "Easy",
+    "description": "An array of length n contains distinct numbers selected from 0 through n, inclusive. Return the only missing number. As a follow-up, use O(n) time and O(1) extra space.",
+    "constraints": ["1 ≤ len(nums) ≤ 10,000", "Values are distinct and in the range [0, len(nums)]."],
+    "starter": "class Solution:\n    def missingNumber(self, nums: list[int]) -> int:\n        pass\n",
+    "method": "missingNumber",
+    "cases": [
+      [[[4, 1, 0, 3]], 2],
+      [[[1]], 0],
+      [[[0]], 1],
+      [[[2, 1, 4, 3]], 0],
+      [[[2, 0, 3, 1]], 4]
+    ]
+  },
+  {
+    "id": 190,
+    "title": "Reverse Bits",
+    "topic": "Binary",
+    "difficulty": "Easy",
+    "description": "Write n as an unsigned 32-bit number, including leading zeros. Reverse all 32 bit positions and return the resulting unsigned integer.",
+    "constraints": ["0 ≤ n < 2³²", "The argument and result are Python integers."],
+    "starter": "class Solution:\n    def reverseBits(self, n: int) -> int:\n        pass\n",
+    "method": "reverseBits",
+    "cases": [
+      [[6], 1610612736],
+      [[2147483648], 1],
+      [[0], 0],
+      [[4294967295], 4294967295],
+      [[2863311530], 1431655765],
+      [[1], 2147483648]
+    ]
+  },
+  {
+    "id": 70,
+    "title": "Climbing Stairs",
+    "topic": "Dynamic Programming",
+    "difficulty": "Easy",
+    "description": "A staircase has n steps. Each move advances by one or two steps. Return how many different sequences of moves reach the top exactly.",
+    "constraints": ["1 ≤ n ≤ 45"],
+    "starter": "class Solution:\n    def climbStairs(self, n: int) -> int:\n        pass\n",
+    "method": "climbStairs",
+    "cases": [
+      [[4], 5],
+      [[1], 1],
+      [[2], 2],
+      [[7], 21],
+      [[45], 1836311903]
+    ]
+  },
+  {
+    "id": 322,
+    "title": "Coin Change",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Each entry in coins is a denomination you can use an unlimited number of times. Return the minimum number of coins that total amount exactly, or −1 if there is no way.",
+    "constraints": ["1 ≤ len(coins) ≤ 12", "Each denomination is a positive signed 32-bit integer.", "0 ≤ amount ≤ 10,000"],
+    "starter": "class Solution:\n    def coinChange(self, coins: list[int], amount: int) -> int:\n        pass\n",
+    "method": "coinChange",
+    "cases": [
+      [[[1, 3, 4], 6], 2],
+      [[[4, 6], 7], -1],
+      [[[5], 0], 0],
+      [[[2], 8], 4],
+      [[[2, 7, 10], 13], 4],
+      [[[2147483647, 3], 6], 2]
+    ]
+  },
+  {
+    "id": 300,
+    "title": "Longest Increasing Subsequence",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Choose elements from nums in their original order, skipping any number of positions. Return the greatest number of elements you can choose while keeping the chosen values strictly increasing.",
+    "constraints": ["1 ≤ len(nums) ≤ 2,500", "Each value is between −10,000 and 10,000."],
+    "starter": "class Solution:\n    def lengthOfLIS(self, nums: list[int]) -> int:\n        pass\n",
+    "method": "lengthOfLIS",
+    "cases": [
+      [[[6, 1, 3, 2, 8, 4, 9]], 4],
+      [[[5, 5, 5]], 1],
+      [[[7, 6, 2, 0]], 1],
+      [[[-3, -2, -1, 0]], 4],
+      [[[2, 4, 3, 5, 4, 6]], 4]
+    ]
+  },
+  {
+    "id": 1143,
+    "title": "Longest Common Subsequence",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "A subsequence keeps characters in their original order and may skip any of them. Return the length of the longest subsequence that both text1 and text2 contain.",
+    "constraints": ["1 ≤ len(text1), len(text2) ≤ 1,000", "Both strings contain lowercase English letters."],
+    "starter": "class Solution:\n    def longestCommonSubsequence(self, text1: str, text2: str) -> int:\n        pass\n",
+    "method": "longestCommonSubsequence",
+    "cases": [
+      [["planet", "plate"], 4],
+      [["mop", "xyz"], 0],
+      [["p", "p"], 1],
+      [["banana", "bandana"], 6],
+      [["abcde", "edcba"], 1],
+      [["aabcc", "abbbc"], 3]
+    ]
+  },
+  {
+    "id": 139,
+    "title": "Word Break",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Return whether you can split all of s into adjacent nonempty pieces found in wordDict. A dictionary word can be reused.",
+    "constraints": ["1 ≤ len(s) ≤ 300", "1 ≤ len(wordDict) ≤ 1,000", "Dictionary words are distinct and have 1 to 20 characters.", "The strings contain lowercase English letters."],
+    "starter": "class Solution:\n    def wordBreak(self, s: str, wordDict: list[str]) -> bool:\n        pass\n",
+    "method": "wordBreak",
+    "cases": [
+      [["sunflowerpot", ["sun", "flower", "pot"]], true],
+      [["teacupx", ["tea", "cup", "teacup"]], false],
+      [["ababab", ["ab"]], true],
+      [["abcdef", ["ab", "abc", "def"]], true],
+      [["a", ["aa", "b"]], false],
+      [["aaaaab", ["a", "aa", "aaa"]], false]
+    ]
+  },
+  {
+    "id": 377,
+    "title": "Combination Sum IV",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Count the ordered sequences of numbers chosen from nums that add up to target. You can reuse a number. Sequences with the same values in different orders count separately.",
+    "constraints": ["1 ≤ len(nums) ≤ 200", "Each value is distinct and between 1 and 1,000.", "1 ≤ target ≤ 1,000", "The answer fits in a signed 32-bit integer."],
+    "starter": "class Solution:\n    def combinationSum4(self, nums: list[int], target: int) -> int:\n        pass\n",
+    "method": "combinationSum4",
+    "cases": [
+      [[[1, 3], 4], 3],
+      [[[4, 6], 3], 0],
+      [[[2], 6], 1],
+      [[[2, 3], 7], 3],
+      [[[1, 2], 6], 13]
+    ]
+  },
+  {
+    "id": 198,
+    "title": "House Robber",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Each value in nums is the amount available at one house on a street. Return the most you can collect while skipping at least one house between any two that you choose.",
+    "constraints": ["1 ≤ len(nums) ≤ 100", "Each amount is between 0 and 400."],
+    "starter": "class Solution:\n    def rob(self, nums: list[int]) -> int:\n        pass\n",
+    "method": "rob",
+    "cases": [
+      [[[4, 1, 2, 9]], 13],
+      [[[2, 9, 3, 2]], 11],
+      [[[8]], 8],
+      [[[0, 0, 0]], 0],
+      [[[9, 10, 9]], 18]
+    ]
+  },
+  {
+    "id": 213,
+    "title": "House Robber II",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "The houses in nums form a circle, so the first and last houses are neighbors. Return the most you can collect without choosing two neighboring houses.",
+    "constraints": ["1 ≤ len(nums) ≤ 100", "Each amount is between 0 and 1,000."],
+    "starter": "class Solution:\n    def rob(self, nums: list[int]) -> int:\n        pass\n",
+    "method": "rob",
+    "cases": [
+      [[[8, 1, 2, 9]], 10],
+      [[[5, 1, 5]], 5],
+      [[[7]], 7],
+      [[[1, 10]], 10],
+      [[[6, 1, 3, 1, 8]], 11],
+      [[[0, 0, 0]], 0]
+    ]
+  },
+  {
+    "id": 91,
+    "title": "Decode Ways",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Decode a digit string by splitting it into numbers from 1 to 26. Each number maps to the corresponding letter, with 1 for A and 26 for Z. Pieces with a leading zero are invalid. Return the number of valid splits.",
+    "constraints": ["1 ≤ len(s) ≤ 100", "s contains decimal digits and may begin with zero.", "The answer fits in a signed 32-bit integer."],
+    "starter": "class Solution:\n    def numDecodings(self, s: str) -> int:\n        pass\n",
+    "method": "numDecodings",
+    "cases": [
+      [["121"], 3],
+      [["101"], 1],
+      [["0"], 0],
+      [["06"], 0],
+      [["230"], 0],
+      [["2612"], 4]
+    ]
+  },
+  {
+    "id": 62,
+    "title": "Unique Paths",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Start at the upper-left cell of an m-row, n-column grid. Each move goes one cell right or down. Return the number of different paths to the lower-right cell.",
+    "constraints": ["1 ≤ m, n ≤ 100", "The answer is at most 2 × 10⁹."],
+    "starter": "class Solution:\n    def uniquePaths(self, m: int, n: int) -> int:\n        pass\n",
+    "method": "uniquePaths",
+    "cases": [
+      [[3, 4], 10],
+      [[1, 6], 1],
+      [[1, 1], 1],
+      [[5, 1], 1],
+      [[10, 10], 48620]
+    ]
+  },
+  {
+    "id": 55,
+    "title": "Jump Game",
+    "topic": "Dynamic Programming",
+    "difficulty": "Medium",
+    "description": "Begin at index 0 of nums. The value at each position is the farthest number of places you may move forward in one jump from that position. Return whether there is a sequence of jumps that lands on the last index.",
+    "constraints": ["1 ≤ len(nums) ≤ 10,000", "Each jump limit is between 0 and 100,000."],
+    "starter": "class Solution:\n    def canJump(self, nums: list[int]) -> bool:\n        pass\n",
+    "method": "canJump",
+    "cases": [
+      [[[2, 0, 2, 0, 1]], true],
+      [[[2, 1, 0, 3]], false],
+      [[[0]], true],
+      [[[0, 1]], false],
+      [[[1, 1, 1, 1, 0]], true],
+      [[[5, 0, 0, 0, 0, 0]], true]
+    ]
+  }
+]

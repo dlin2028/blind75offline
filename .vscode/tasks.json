@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}"
+  },
+  "presentation": {
+    "reveal": "always",
+    "focus": false,
+    "echo": false,
+    "panel": "shared",
+    "clear": true,
+    "showReuseMessage": false
+  },
+  "tasks": [
+    {
+      "label": "Blind 75: Initialize",
+      "type": "process",
+      "command": "python3",
+      "args": ["leetoffline.py", "init"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Blind 75: Run Examples",
+      "type": "process",
+      "command": "python3",
+      "args": ["leetoffline.py", "run", "${file}"],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Blind 75: Submit",
+      "type": "process",
+      "command": "python3",
+      "args": ["leetoffline.py", "submit", "${file}"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Blind 75: Show Progress",
+      "type": "process",
+      "command": "python3",
+      "args": ["leetoffline.py", "progress"],
+      "problemMatcher": []
+    }
+  ]
+}
