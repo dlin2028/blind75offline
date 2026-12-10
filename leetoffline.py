@@ -9,14 +9,20 @@ import sqlite3
 import subprocess
 import sys
 import textwrap
+import time
 from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
+from judge_memory import process_memory
 
 ROOT = Path(__file__).resolve().parent
 PRACTICE = ROOT / "practice"
 DATABASE = ROOT / ".leetoffline" / "progress.sqlite3"
 TIME_LIMIT = 5
+MEMORY_LIMIT_MIB = 256
+MEMORY_LIMIT = MEMORY_LIMIT_MIB * 1024**2
+MEMORY_ERROR = f"Memory limit exceeded ({MEMORY_LIMIT_MIB} MiB)."
 
 
 def load_catalog():
@@ -126,35 +132,59 @@ def show_progress(problems):
             print(f"    {problem['id']:>4}. {problem['title']}")
 
 
+def stop_worker(worker):
+    if os.name == "posix":
+        try:
+            os.killpg(worker.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    else:
+        worker.kill()
+    worker.wait()
+
+
+def wait_for_worker(worker):
+    deadline = time.monotonic() + TIME_LIMIT
+    try:
+        while worker.poll() is None:
+            if process_memory(worker.pid) > MEMORY_LIMIT:
+                stop_worker(worker)
+                return MEMORY_ERROR
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                stop_worker(worker)
+                return f"Time limit exceeded ({TIME_LIMIT} seconds)."
+            time.sleep(min(0.02, remaining))
+    except KeyboardInterrupt:
+        stop_worker(worker)
+        raise
+    return None
+
+
 def judge(problem, source, examples_only):
-    selected = dict(problem)
-    if examples_only:
-        selected["cases"] = problem["cases"][:2]
+    request = {
+        "problem": problem,
+        "source": str(source),
+        "examples_only": examples_only,
+        "memory_limit": MEMORY_LIMIT,
+    }
     with TemporaryDirectory(prefix="leetoffline-") as folder:
         payload = Path(folder) / "input.json"
         result = Path(folder) / "result.json"
-        payload.write_text(as_json({"problem": selected, "source": str(source)}), encoding="utf-8")
+        payload.write_text(as_json(request), encoding="utf-8")
         command = [sys.executable, "-I", str(ROOT / "judge.py"), str(payload), str(result)]
         with subprocess.Popen(command, cwd=folder, stdin=subprocess.DEVNULL,
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                               start_new_session=os.name == "posix") as worker:
-            try:
-                worker.wait(timeout=TIME_LIMIT)
-            except (KeyboardInterrupt, subprocess.TimeoutExpired) as error:
-                if os.name == "posix":
-                    try:
-                        os.killpg(worker.pid, signal.SIGKILL)
-                    except ProcessLookupError:
-                        pass
-                else:
-                    worker.kill()
-                worker.wait()
-                if isinstance(error, KeyboardInterrupt):
-                    raise
-                return {"error": f"Time limit exceeded ({TIME_LIMIT} seconds)."}
+            error = wait_for_worker(worker)
+        if error:
+            return {"error": error}
         if worker.returncode != 0 or not result.exists():
             return {"error": f"The Python process exited before grading completed (exit {worker.returncode})."}
-        return json.loads(result.read_text(encoding="utf-8"))
+        outcome = json.loads(result.read_text(encoding="utf-8"))
+        if outcome.get("memory_exceeded"):
+            return {"error": MEMORY_ERROR}
+        return outcome
 
 
 def grade(problem, examples_only):
@@ -174,8 +204,9 @@ def grade(problem, examples_only):
     for number, case in enumerate(outcome["results"], 1):
         if case["passed"]:
             passed += 1
-        status = "PASS" if case["passed"] else "FAIL"
-        print(f"  {status}  Case {number}")
+        if examples_only or not case["passed"] or case.get("stdout"):
+            status = "PASS" if case["passed"] else "FAIL"
+            print(f"  {status}  Case {number}")
         if not case["passed"]:
             print(f"        Input:    {case['input']}")
             print(f"        Expected: {case['expected']}")
@@ -187,7 +218,10 @@ def grade(problem, examples_only):
             print(textwrap.indent(case["stdout"].rstrip(), "        "))
     count = len(outcome["results"])
     if passed != count:
-        print(f"{passed}/{count} passed.")
+        if examples_only:
+            print(f"{passed}/{count} passed.")
+        else:
+            print(f"Submission stopped after case {count}.")
         return 1
     if examples_only:
         print(f"{passed}/{count} examples passed.")

@@ -7,6 +7,7 @@ import traceback
 from collections import Counter, defaultdict, deque
 from contextlib import redirect_stderr, redirect_stdout
 from copy import deepcopy
+from itertools import chain
 from pathlib import Path
 from typing import List, Optional
 
@@ -50,15 +51,50 @@ def make_cycle(spec):
     return head
 
 
-def read_list(head):
-    values, seen = [], set()
+def list_nodes(head):
+    seen = set()
     while head is not None:
         if id(head) in seen:
             raise ValueError("The returned linked list contains a cycle.")
         seen.add(id(head))
-        values.append(head.val)
+        yield head
         head = head.next
-    return values
+
+
+def read_list(head):
+    return [node.val for node in list_nodes(head)]
+
+
+def list_validator(problem, args):
+    if problem.get("relink") == "merge":
+        original = {id(node): (node, node.val) for head in args for node in list_nodes(head)}
+
+        def validate(head):
+            nodes = list(list_nodes(head))
+            if {id(node): (node, node.val) for node in nodes} != original:
+                raise ValueError("Merge the original nodes by changing their next pointers.")
+            return [node.val for node in nodes]
+
+        return validate
+
+    if problem.get("relink") == "reorder":
+        nodes = list(list_nodes(args[0]))
+        order = []
+        for left in range(len(nodes) // 2):
+            order.extend((nodes[left], nodes[-left - 1]))
+        if len(nodes) % 2:
+            order.append(nodes[len(nodes) // 2])
+        original = [(node, node.val) for node in order]
+
+        def validate(head):
+            nodes = list(list_nodes(head))
+            if [(node, node.val) for node in nodes] != original:
+                raise ValueError("Reorder the original nodes without changing their values.")
+            return [node.val for node in nodes]
+
+        return validate
+
+    return None
 
 
 def make_tree(values):
@@ -160,14 +196,17 @@ def solution_case(problem, namespace, raw_arguments):
 
     method = getattr(namespace["Solution"](), problem["method"])
     output = problem.get("output")
-    originals = set()
+    originals = {}
     if output == "graph":
-        originals = {id(node) for node in graph_nodes(args[0]).values()}
+        originals = {id(node): node for node in graph_nodes(args[0]).values()}
+    validate_list = list_validator(problem, args)
     actual = method(*args)
     if "mutation" in problem:
         if actual is not None:
             raise ValueError("Modify the input in place and return None.")
         actual = args[problem["mutation"]]
+    if validate_list is not None:
+        return validate_list(actual)
     if output == "graph":
         return read_graph(actual, originals)
     if output == "node_value":
@@ -286,8 +325,14 @@ def error_details(error, source):
     return "".join(formatted + traceback.format_exception_only(type(error), error)).strip()[:2000]
 
 
-def run(payload):
+def run(payload, generated=()):
     problem = payload["problem"]
+    examples_only = payload.get("examples_only", False)
+    cases = problem["cases"]
+    if examples_only:
+        cases = cases[:2]
+    else:
+        cases = chain(cases, generated)
     source = Path(payload["source"])
     namespace = {
         "__name__": "__solution__", "__file__": str(source),
@@ -300,28 +345,52 @@ def run(payload):
             compiled = compile(handle.read(), str(source), "exec")
         with redirect_stdout(setup_output), redirect_stderr(setup_output):
             exec(compiled, namespace)
+    except MemoryError:
+        return {"memory_exceeded": True}
     except BaseException as error:
         return {"error": error_details(error, source), "stdout": setup_output.display()}
 
     results = []
     evaluate = MODES[problem.get("mode", "solution")]
-    for args, expected in problem["cases"]:
+    for args, expected in cases:
         captured = CapturedOutput()
-        case = {"input": display(args), "expected": display(expected)}
+        case = {}
         try:
             with redirect_stdout(captured), redirect_stderr(captured):
                 actual = evaluate(problem, namespace, args)
                 case["passed"] = matches(problem, actual, expected, args)
                 if not case["passed"]:
                     case["actual"] = display(actual)
+        except MemoryError:
+            return {"memory_exceeded": True}
         except BaseException as error:
             case.update(passed=False, error=error_details(error, source))
+        if not case["passed"]:
+            case.update(input=display(args), expected=display(expected))
         case["stdout"] = captured.display()
         results.append(case)
+        if not case["passed"] and not examples_only:
+            break
     return {"results": results, "stdout": setup_output.display()}
 
 
 if __name__ == "__main__":
+    # Isolated Python excludes the script directory. Load trusted judge modules
+    # from here, then restore the isolated path before importing the solution.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from judge_memory import peak_memory
+
     request = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    response = run(request)
+    generated = ()
+    if not request["examples_only"]:
+        from judge_cases import SUITES
+
+        generated = SUITES[request["problem"]["id"]]()
+    sys.path.pop(0)
+
+    if sys.version_info >= (3, 11):
+        sys.setrecursionlimit(100_100)
+    response = run(request, generated)
+    if peak_memory() > request["memory_limit"]:
+        response = {"memory_exceeded": True}
     Path(sys.argv[2]).write_text(json.dumps(response), encoding="utf-8")

@@ -279,6 +279,7 @@
     "constraints": ["Each input list contains 0 to 50 nodes.", "Each value is between -100 and 100.", "Both lists are sorted in nondecreasing order."],
     "starter": "class Solution:\n    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:\n        pass\n",
     "method": "mergeTwoLists",
+    "relink": "merge",
     "inputs": ["list", "list"],
     "output": "list",
     "cases": [
@@ -336,6 +337,7 @@
     "constraints": ["The list contains 1 to 50,000 nodes.", "Each value is between 1 and 1,000."],
     "starter": "class Solution:\n    def reorderList(self, head: Optional[ListNode]) -> None:\n        pass\n",
     "method": "reorderList",
+    "relink": "reorder",
     "inputs": ["list"],
     "output": "list",
     "mutation": 0,

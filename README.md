@@ -26,6 +26,15 @@ python3 leetoffline.py submit 1
 python3 leetoffline.py progress
 ```
 
-The judge checks the bundled practice cases. Run code you trust. Submissions run with your local user permissions.
+Submit checks the examples, deterministic edge cases, and stress cases built
+from each problem's constraints. The judge reports the first failing case.
+Each run has a five-second wall-clock budget and a 256 MiB Python worker
+memory budget on macOS, Linux, and Windows. Time includes interpreter startup,
+input preparation, and result checking. Limits reflect the local machine.
+Use Python 3.11 or later for recursive solutions on deep inputs.
+
+Run code you trust. Submissions run with your local user permissions.
+
+Run the judge regression tests with `python3 -m unittest discover -s tests`.
 
 Problem selection follows Yangshun Tay’s Blind 75 list. [Roster by topic](https://devsunite.com/resources/dsa-sheets/blind-75).
